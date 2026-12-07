@@ -1,0 +1,61 @@
+Dobanda compusa
+
+Dobanda simpla se calculeaza mereu la suma de la inceput. Dobanda
+compusa se calculeaza la suma de la inceput **plus dobanzile deja
+castigate** - dobanda la dobanda. In primii ani diferenta e mica. Dupa
+20 de ani e uriasa.
+
+### Acelasi bani, doua rezultate
+
+10.000 de lei, cu un randament de 7% pe an, timp de 20 de ani:
+
+| | Dupa 20 de ani |
+|---|---|
+| dobanda simpla: 10.000 + 20 x 700 | **24.000 lei** |
+| dobanda compusa: in fiecare an +7% din valoarea de atunci | **~38.700 lei** |
+
+Diferenta de aproape 15.000 de lei vine doar din faptul ca ai lasat
+castigurile sa castige si ele.
+
+### Formula (si in Python)
+
+```
+valoare = suma_initiala x (1 + r) la puterea n
+```
+
+`r` e randamentul anual (0.07 pentru 7%), `n` e numarul de ani.
+
+```python
+valoare = 10000 * (1 + 0.07) ** 20    # 38696.84
+```
+
+### Cel mai important ingredient e timpul
+
+Ana si Mihai pun deoparte cate **500 de lei pe luna**, cu un randament
+mediu de 7% pe an, pana la 65 de ani.
+
+| | Incepe la | A depus in total | Are la 65 de ani |
+|---|---|---|---|
+| Ana | 25 de ani | 240.000 lei | **~1,2 milioane lei** |
+| Mihai | 35 de ani | 180.000 lei | **~570.000 lei** |
+
+Ana a depus doar cu 60.000 de lei mai mult, dar are de doua ori mai
+mult. Primii ani de economisire sunt cei mai valorosi, pentru ca au cel
+mai mult timp sa "lucreze". (Calculul e simplificat: randamentele reale
+variaza de la un an la altul, iar inflatia reduce valoarea sumei finale.)
+
+### Regula lui 72
+
+Un calcul rapid, de cap: **72 impartit la randamentul anual = cati ani
+ii trebuie banilor sa se dubleze.**
+
+- la 6% pe an → aproximativ 12 ani
+- la 9% pe an → aproximativ 8 ani
+- la 4% pe an → aproximativ 18 ani
+
+### Si invers: datoriile cresc la fel
+
+Dobanda compusa nu tine cu nimeni. O datorie pe cardul de credit, cu 24%
+pe an, se dubleaza in aproximativ 3 ani daca nu o platesti. De aceea
+regula e simpla: **datoriile cu dobanda mare se inchid inaintea oricarei
+investitii.**

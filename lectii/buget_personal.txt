@@ -1,0 +1,56 @@
+Bugetul personal si regula 50/30/20
+
+Cei mai multi oameni nu stiu cat cheltuiesc pe luna. Nu din neatentie -
+pur si simplu cheltuielile mici nu se simt. O cafea de 15 lei, o livrare
+de 60, un abonament de 40 pe care l-ai uitat. Un buget nu e o dieta
+pentru portofel; e un plan in care decizi tu unde merg banii, in loc sa
+afli la sfarsitul lunii unde au disparut.
+
+### Pasul 1: o luna de observat, fara sa schimbi nimic
+
+Noteaza fiecare cheltuiala timp de o luna - intr-o aplicatie, in Excel
+sau din extrasul de cont. Nu judeca, doar noteaza. Majoritatea oamenilor
+au cel putin o surpriza:
+
+| Cheltuiala "mica" | Pe luna | Pe an |
+|---|---|---|
+| cafea la pachet in zilele lucratoare | ~330 lei | ~4.000 lei |
+| 2 livrari de mancare pe saptamana | ~500 lei | ~6.000 lei |
+| 3 abonamente de streaming uitate | ~120 lei | ~1.440 lei |
+
+Nu trebuie sa renunti la ele. Trebuie doar sa le alegi constient.
+
+### Pasul 2: regula 50/30/20
+
+Un punct de plecare simplu pentru venitul **net**:
+
+- **50% nevoi** - chirie sau rata, utilitati, mancare, transport
+- **30% dorinte** - iesiri, haine care nu sunt necesare, hobby-uri, vacante
+- **20% economii si datorii** - fond de urgenta, investitii, rambursari in plus
+
+**Exemplu la 6.000 de lei net:** 3.000 nevoi, 1.800 dorinte, 1.200
+economii. Daca locuiesti intr-un oras scump si nevoile ajung la 3.600,
+diferenta se ia de obicei din dorinte - nu din economii.
+
+Procentele nu sunt lege. Sunt un reper care te ajuta sa vezi rapid daca
+ceva a scapat de sub control.
+
+### Pasul 3: plateste-te pe tine primul
+
+Cea mai eficienta regula din tot bugetul: **suma pentru economii pleaca
+automat in alt cont in ziua in care intra salariul**. Nu la sfarsitul
+lunii, din ce a ramas - pentru ca la sfarsitul lunii aproape niciodata
+nu ramane nimic.
+
+Seteaza un transfer automat o singura data si nu mai trebuie sa iei
+decizia in fiecare luna.
+
+### De ce cad bugetele
+
+- **sunt prea detaliate** - 40 de categorii, abandonate dupa doua saptamani
+- **nu au loc pentru viata reala** - cadouri, reparatii, o nunta
+- **sunt prea stricte** - zero bani pentru placeri inseamna ca le cheltuiesti oricum, cu vinovatie
+
+Un buget simplu, urmarit constant, bate un buget perfect pe care nu-l
+respecti. Revizuieste-l o data pe luna si ori de cate ori iti schimbi
+venitul sau o cheltuiala mare.

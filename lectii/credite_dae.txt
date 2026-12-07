@@ -1,0 +1,63 @@
+Creditele: DAE, dobanda fixa si dobanda variabila
+
+Doua banci iti ofera un credit. Prima are dobanda de 6,5%, a doua de
+7%. Alegerea pare evidenta - si poate fi gresita. Un credit cu dobanda
+mai mica poate iesi mai scump daca are comisioane de analiza, de
+administrare sau asigurari obligatorii.
+
+### DAE: singurul numar dupa care compari
+
+**DAE (Dobanda Anuala Efectiva)** pune la un loc dobanda si toate
+costurile obligatorii, ca procent pe an. Bancile sunt obligate prin lege
+sa o afiseze.
+
+Cand compari oferte, uita-te la doua lucruri:
+1. **DAE**
+2. **suma totala de plata** - cat dai inapoi in total
+
+Nu compara dupa dobanda. Si mai ales nu dupa rata lunara.
+
+### Capcana ratei mici
+
+Un credit de 200.000 de lei, cu 6% pe an:
+
+| Perioada | Rata lunara | Platesti in total |
+|---|---|---|
+| 20 de ani | ~1.430 lei | ~344.000 lei |
+| 30 de ani | ~1.200 lei | ~432.000 lei |
+
+Rata e mai mica cu 230 de lei pe luna, dar platesti **cu aproape 90.000
+de lei mai mult**. O perioada mai lunga e uneori necesara - doar sa stii
+cat costa.
+
+### Fixa sau variabila
+
+**Dobanda fixa** ramane la fel pe perioada din contract. Stii exact cat
+platesti.
+
+**Dobanda variabila** = **indice de referinta + marja bancii**. In
+Romania, la creditele noi in lei pentru persoane fizice, indicele este de
+obicei **IRCC**. Marja e fixa; indicele se misca. Cand indicele creste,
+creste si rata ta.
+
+Multe credite ipotecare au dobanda fixa in primii 3-5 ani, apoi trec pe
+variabila. Inainte sa semnezi, fa un test simplu:
+
+> Daca indicele ar creste cu 2 puncte procentuale, cat ar deveni rata?
+> La creditul de mai sus, pe 30 de ani: de la ~1.200 la **~1.470 de lei**.
+> Bugetul tau ar suporta?
+
+### Rambursarea anticipata
+
+Cand ai bani in plus, poti plati inainte o parte din credit. Asta reduce
+dobanda totala, uneori considerabil. Verifica in contract daca exista
+comision si cat - si daca poti alege intre rata mai mica sau perioada mai
+scurta.
+
+### Cat credit e prea mult
+
+Regula de prudenta folosita des: **toate ratele la un loc sa nu treaca
+de aproximativ o treime din venitul net.** BNR are si ea limite legale
+pentru gradul de indatorare, dar faptul ca banca iti aproba un credit nu
+inseamna ca el e confortabil pentru tine. Banca evalueaza riscul ei, nu
+linistea ta.

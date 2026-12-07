@@ -1,0 +1,56 @@
+Inflatia si puterea de cumparare
+
+Iti aduci aminte cat costa o paine acum zece ani? Painea nu s-a schimbat.
+Banii s-au schimbat. Inflatia este cresterea generala a preturilor - si
+are un efect pe care putini il simt pe moment: **aceeasi suma cumpara
+din ce in ce mai putin.**
+
+Cu o inflatie de 5% pe an, cosul de cumparaturi de 100 de lei de azi
+costa 105 lei peste un an.
+
+### Nominal vs real: diferenta care conteaza
+
+- **cresterea nominala** = cati lei ai pe card
+- **cresterea reala** = ce poti cumpara efectiv cu ei
+
+> Salariul ti-a crescut cu 4%. Inflatia a fost 6%.
+> Ai mai multi lei pe card - dar poti cumpara **mai putin** decat anul trecut.
+
+Ideea asta schimba felul in care privesti o marire de salariu, o dobanda
+la depozit sau un randament "garantat".
+
+### Randamentul real
+
+Un calcul aproximativ: **randament real ≈ randament nominal - inflatie**
+
+| Depozit cu dobanda | Inflatia | Randament real |
+|---|---|---|
+| 5% | 3% | ~ +2% - banii cresc cu adevarat |
+| 5% | 5% | ~ 0% - doar tii pasul |
+| 5% | 7% | ~ -2% - numarul creste, valoarea scade |
+
+### Banii "la saltea"
+
+10.000 de lei tinuti 10 ani intr-un sertar sau intr-un cont fara
+dobanda, cu o inflatie medie de 5% pe an, vor cumpara la final cat
+**aproximativ 6.100 de lei de azi**. Ai pierdut aproape 40% fara sa faci
+nimic.
+
+### Atunci unde tin banii?
+
+Depinde de **cand** ai nevoie de ei:
+
+| Orizont | Unde, de obicei | De ce |
+|---|---|---|
+| sub 1-2 ani (fond de urgenta, avans pentru masina) | depozit, cont de economii | siguranta e mai importanta decat randamentul |
+| peste 5-10 ani (pensie, independenta financiara) | investitii diversificate | au sansa sa bata inflatia pe termen lung |
+
+Pentru banii pe termen scurt, accepti ca uneori vor creste mai incet
+decat inflatia. E pretul sigurantei.
+
+### De unde afli inflatia
+
+Rata inflatiei din Romania e publicata lunar de **Institutul National de
+Statistica (INS)**. **Banca Nationala a Romaniei (BNR)** are ca obiectiv
+principal tinerea preturilor stabile - de aceea creste sau scade dobanda
+de politica monetara.
