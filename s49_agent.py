@@ -52,6 +52,22 @@ def cauta_in_lectii(intrebare: str) -> str:
     return "\n\n".join(f"[{r['titlu']}]\n{r['text']}" for r in rezultate)
 
 
+# EXTRA - al doilea tool: calculul il face Python, nu modelul.
+# Modelele de limbaj gresesc des la calcule cu puteri (1.07 la puterea 20).
+@tool
+def calculeaza_dobanda_compusa(suma: float, procent: float, ani: int) -> str:
+    """Calculeaza cat devine o suma cu dobanda compusa.
+    suma = suma initiala in lei, procent = randamentul anual in procente
+    (7 pentru 7%), ani = numarul de ani. Foloseste-l pentru ORICE calcul
+    de dobanda compusa, nu calcula singur."""
+    valoare = suma * (1 + procent / 100) ** ani
+    castig = valoare - suma
+    return (f"{suma:.2f} lei la {procent}% pe an, timp de {ani} ani: "
+            f"{valoare:.2f} lei (castig {castig:.2f} lei). "
+            f"Calcul teoretic: randamentul nu este garantat. "
+            f"Formula din lectia [Dobanda compusa]: suma x (1 + r) la puterea n.")
+
+
 # #############################################################
 # PARTEA 2 - AGENTUL  (gata scris)
 # #############################################################
@@ -66,14 +82,16 @@ SYSTEM_PROMPT = (
     "informatia (titlurile dintre parantezele drepte). Daca lectiile nu acopera "
     "subiectul, spui clar asta - nu inventa. NU recomanzi actiuni, fonduri, "
     "banci sau produse concrete si NU promiti castiguri: spui ca pentru decizii "
-    "personale e nevoie de un consultant financiar autorizat. Raspunzi scurt, in romana."
+    "personale e nevoie de un consultant financiar autorizat. "
+    "Pentru orice calcul de dobanda compusa folosesti tool-ul "
+    "calculeaza_dobanda_compusa, nu calculezi singur. Raspunzi scurt, in romana."
 )
 
 llm = ChatOpenAI(model="gpt-4.1-mini")
 
 agent = create_agent(
     llm,
-    tools=[cauta_in_lectii],
+    tools=[cauta_in_lectii, calculeaza_dobanda_compusa],
     system_prompt=SYSTEM_PROMPT,
 )
 

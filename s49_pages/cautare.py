@@ -48,7 +48,17 @@ if intrebare:
             #   dedesubt textul.
             #   Lectiile sunt scrise in Markdown, asa ca st.markdown le
             #   afiseaza frumos.
-            st.markdown(f"**{r['titlu']}** · distanta: `{r['distanta']}`")
+            # EXTRA - distanta colorata. Praguri masurate pe cele 8 lectii:
+            # lectia corecta da de obicei 0.37-0.55, intrebarile fara
+            # legatura cu banii dau 0.64-0.79.
+            d = r["distanta"]
+            if d < 0.60:
+                culoare = "green"
+            elif d < 0.70:
+                culoare = "orange"
+            else:
+                culoare = "red"
+            st.markdown(f"**{r['titlu']}** · distanta: :{culoare}[**{d}**]")
             st.markdown(r["text"])
 
     st.caption("Distanta mai MICA = lectie mai potrivita. Chroma intoarce mereu "

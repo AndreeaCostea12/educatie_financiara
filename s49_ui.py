@@ -14,7 +14,9 @@ pagina_lectii = st.Page("s49_pages/lectii.py", title="Lectii", icon="📚", defa
 pagina_adauga = st.Page("s49_pages/adauga.py", title="Adauga lectie", icon="➕")
 pagina_cautare = st.Page("s49_pages/cautare.py", title="Cautare", icon="🔎")
 pagina_profesor = st.Page("s49_pages/profesor.py", title="Profesor AI", icon="🎓")
+pagina_buget = st.Page("s49_pages/buget.py", title="Calculator buget", icon="🧮")   # EXTRA
 
-navigare = st.navigation([pagina_lectii, pagina_adauga, pagina_cautare, pagina_profesor])
+navigare = st.navigation([pagina_lectii, pagina_adauga, pagina_cautare,
+                          pagina_profesor, pagina_buget])
 
 navigare.run()
