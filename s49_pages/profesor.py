@@ -57,7 +57,8 @@ if mesaj:
     #   "apeluri". Serverul nu o accepta (vezi MesajChat in s49_schema.py),
     #   asa ca din fiecare mesaj trimiti doar "role" si "content".
     istoric = []
-    ...
+    istoric = [{"role": m["role"], "content": m["content"]}
+               for m in st.session_state.messages]
 
     with st.chat_message("assistant"):
         with st.spinner("Caut in lectii..."):
@@ -74,7 +75,10 @@ if mesaj:
     #     {"role": "assistant", ...}   raspunsul profesorului, cu tot cu "apeluri"
     #   Fara asta, la urmatoarea intrebare conversatia dispare de pe ecran, iar
     #   profesorul nu mai stie despre ce ati vorbit.
-    ...
+    st.session_state.messages.append({"role": "user", "content": mesaj})
+    st.session_state.messages.append({"role": "assistant",
+                                      "content": rezultat["raspuns"],
+                                      "apeluri": rezultat["apeluri"]})
 
 if st.session_state.messages and st.sidebar.button("Conversatie noua"):
     st.session_state.messages = []

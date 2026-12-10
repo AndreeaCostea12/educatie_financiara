@@ -30,7 +30,12 @@ from pydantic import BaseModel, Field
 #   Un membru arata asa:
 #     BUGET = "Buget"
 class Categorie(str, Enum):
-    ...
+    BUGET = "Buget"
+    ECONOMII = "Economii"
+    CREDITE = "Credite"
+    INVESTITII = "Investitii"
+    PENSIE = "Pensie"
+    ALTELE = "Altele"
 
 
 # TODO 2.1b - LectieNoua(BaseModel)
@@ -46,7 +51,9 @@ class Categorie(str, Enum):
 #     LectieNoua(titlu="Asigurarea locuintei", categorie="Asigurari", continut="...")
 #     trebuie sa dea ValidationError, pentru ca "Asigurari" nu e in lista.
 class LectieNoua(BaseModel):
-    ...
+    titlu: str = Field(min_length=3, max_length=200)
+    categorie: Categorie
+    continut: str = Field(min_length=50)
 
 
 # #############################################################
@@ -67,25 +74,29 @@ class LectieNoua(BaseModel):
 #   role     doar "user" sau "assistant" (foloseste Literal[...])
 #   content  str
 class MesajChat(BaseModel):
-    ...
+    role: Literal["user", "assistant"]
+    content: str
 
 
 # TODO 2.2b - CerereChat: ce trimite pagina Profesor AI
 #   mesaj    str, nu are voie sa fie gol
 #   istoric  lista de MesajChat, goala daca nu vine nimic
 class CerereChat(BaseModel):
-    ...
+    mesaj: str = Field(min_length=1)
+    istoric: list[MesajChat] = []
 
 
 # TODO 2.2c - ApelTool: o cautare facuta de profesor
 #   tool      str, numele tool-ului (de exemplu "cauta_in_lectii")
 #   rezultat  str, textul gasit. Il aratam sub raspuns, la "Surse".
 class ApelTool(BaseModel):
-    ...
+    tool:str
+    rezultat:str
 
 
 # TODO 2.2d - RaspunsChat: ce trimite serverul inapoi
 #   raspuns  str
 #   apeluri  lista de ApelTool
 class RaspunsChat(BaseModel):
-    ...
+    raspuns: str
+    apeluri: list[ApelTool]

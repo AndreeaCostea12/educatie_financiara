@@ -48,7 +48,8 @@ def cauta_in_lectii(intrebare: str) -> str:
     intrebare. Foloseste-l pentru ORICE intrebare despre bani: buget,
     economii, fond de urgenta, dobanda, inflatie, credite, carduri,
     investitii, pensii."""
-    ...
+    rezultate = s49_rag.cauta(intrebare)
+    return "\n\n".join(f"[{r['titlu']}]\n{r['text']}" for r in rezultate)
 
 
 # #############################################################
@@ -95,7 +96,16 @@ agent = create_agent(
 #   Daca nu esti sigur ce primesti de la agent, pune un print si ruleaza
 #   testul de la finalul fisierului.
 def ruleaza_agent(mesaj: str, istoric: list[dict]):
-    ...
+    mesaje = istoric + [{"role": "user", "content": mesaj}]
+    rezultat = agent.invoke({"messages": mesaje})
+    toate = rezultat["messages"]
+    raspuns = toate[-1].content
+    apeluri = [
+        {"tool": m.name, "rezultat": m.content}
+        for m in toate
+        if type(m).__name__ == "ToolMessage"
+    ]
+    return raspuns, apeluri
 
 
 # #############################################################

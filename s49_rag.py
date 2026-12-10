@@ -71,7 +71,11 @@ colectie = client.create_collection(
 #   Toate trei sunt liste, pentru ca add() poate primi mai multe lectii
 #   deodata. Noi trimitem cate una.
 def indexeaza_lectie(lectie):
-    ...
+    colectie.add(
+        ids=[str(lectie.id)],
+        documents=[lectie.continut],
+        metadatas=[{"titlu": lectie.titlu}],
+    )
 
 
 # TODO 3.1b - indexeaza_toate(lectii)
@@ -82,7 +86,9 @@ def indexeaza_lectie(lectie):
 #     Index RAG: 8 lectii.
 #   colectie.count() iti da numarul.
 def indexeaza_toate(lectii):
-    ...
+    for lectie in lectii:
+        indexeaza_lectie(lectie)
+    print(f"Index RAG: {colectie.count()} lectii.")
 
 
 # TODO 3.1c - sterge_din_index(lectie_id)
@@ -92,7 +98,7 @@ def indexeaza_toate(lectii):
 #   nicio eroare, dar nici nu sterge nimic. Lectia ramane in index si
 #   profesorul o sa o citeze si dupa ce ai sters-o.
 def sterge_din_index(lectie_id):
-    ...
+    colectie.delete(ids=[str(lectie_id)])
 
 
 # #############################################################
@@ -122,4 +128,12 @@ def sterge_din_index(lectie_id):
 #   primul rezultat trebuie sa fie "Inflatia si puterea de cumparare".
 def cauta(intrebare, n_rezultate=2):
     rezultat = colectie.query(query_texts=[intrebare], n_results=n_rezultate)
-    ...
+    documente = rezultat["documents"][0]
+    metadate = rezultat["metadatas"][0]
+    distante = rezultat["distances"][0]
+    rezultate = []
+    for i in range(len(documente)):
+        rezultate.append({"titlu": metadate[i]["titlu"],
+                          "text": documente[i],
+                          "distanta": round(distante[i], 3)})
+    return rezultate

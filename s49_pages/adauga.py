@@ -33,4 +33,10 @@ if trimis:
     #   Daca a mers: st.success cu titlul.
     #   Daca nu: st.error(rezultat). Incearca si cu un continut prea scurt, ca
     #   sa vezi mesajul. Vine direct din regula pusa in LectieNoua.
-    ...
+    ok, rezultat = api("POST", "/lectii",
+                       json={"titlu": titlu, "categorie": categorie, "continut": continut},
+                       timeout=30)
+    if ok:
+        st.success(f"Lectia '{rezultat['titlu']}' a fost salvata.")
+    else:
+        st.error(rezultat)

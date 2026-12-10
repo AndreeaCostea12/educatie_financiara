@@ -50,7 +50,13 @@ def lectie_dict(l):
 #   s49_model vrea textul, adica categorie.value.
 @app.get("/lectii")
 def lista_lectii(categorie: Categorie | None = None, db=Depends(get_db)):
-    ...
+    categorie_text = None
+    if categorie is not None:
+        categorie_text = categorie.value
+    lista = []
+    for l in s49_model.toate_lectiile(db, categorie_text):
+        lista.append(lectie_dict(l))
+    return lista
 
 
 # TODO 5.1b - POST /lectii
@@ -63,7 +69,11 @@ def lista_lectii(categorie: Categorie | None = None, db=Depends(get_db)):
 #   verific-o: adaugi, apoi cauti imediat cu /cauta.
 @app.post("/lectii", status_code=201)
 def adauga_lectie(data: LectieNoua, db=Depends(get_db)):
-    ...
+    if s49_model.gaseste_lectie_dupa_titlu(db, data.titlu):
+        raise HTTPException(status_code=400, detail=f"lectia '{data.titlu}' exista deja")
+    l = s49_model.adauga_lectie(db, data.titlu, data.categorie.value, data.continut)
+    s49_rag.indexeaza_lectie(l)
+    return lectie_dict(l)
 
 
 # TODO 5.1c - DELETE /lectii/{lectie_id}
@@ -71,7 +81,10 @@ def adauga_lectie(data: LectieNoua, db=Depends(get_db)):
 #   Altfel: o stergi din MySQL si din Chroma, apoi intorci {"sters": lectie_id}.
 @app.delete("/lectii/{lectie_id}")
 def sterge_lectie(lectie_id: int, db=Depends(get_db)):
-    ...
+    if not s49_model.sterge_lectie(db, lectie_id):
+        raise HTTPException(status_code=404, detail=f"lectia {lectie_id} nu exista")
+    s49_rag.sterge_din_index(lectie_id)
+    return {"sters": lectie_id}
 
 
 # #############################################################
@@ -84,7 +97,9 @@ def sterge_lectie(lectie_id: int, db=Depends(get_db)):
 #   n trebuie sa fie intre 1 si 5. Altfel raspunzi cu 400.
 @app.get("/cauta")
 def cauta(intrebare: str, n: int = 2):
-    ...
+    if n<1 or n>5:
+        raise  HTTPException(status_code=400, detail='n in afara intervalului 1-5')
+    return s49_rag.cauta(intrebare, n)
 
 
 # #############################################################
@@ -102,7 +117,14 @@ def cauta(intrebare: str, n: int = 2):
 #   3. Intorci un RaspunsChat.
 @app.post("/chat", response_model=RaspunsChat)
 def chat(data: CerereChat):
-    ...
+    istoric = []
+    for m in data.istoric:
+        istoric.append(m.model_dump())
+    try:
+        raspuns, apeluri = ruleaza_agent(data.mesaj, istoric)
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Eroare la modelul AI: {e}")
+    return RaspunsChat(raspuns=raspuns, apeluri=apeluri)
 
 
 import uvicorn

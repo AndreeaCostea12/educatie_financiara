@@ -48,7 +48,8 @@ if intrebare:
             #   dedesubt textul.
             #   Lectiile sunt scrise in Markdown, asa ca st.markdown le
             #   afiseaza frumos.
-            ...
+            st.markdown(f"**{r['titlu']}** · distanta: `{r['distanta']}`")
+            st.markdown(r["text"])
 
     st.caption("Distanta mai MICA = lectie mai potrivita. Chroma intoarce mereu "
                "n lectii, chiar daca niciuna nu e relevanta - compara distantele.")

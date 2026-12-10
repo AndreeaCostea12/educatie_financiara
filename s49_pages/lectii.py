@@ -21,7 +21,7 @@ categorie = st.sidebar.selectbox("Categorie", CATEGORII)
 #   primeste cheia "categorie".
 params = {}
 if categorie != "Toate":
-    ...
+    params["categorie"] = categorie
 
 ok, lectii = api("GET", "/lectii", params=params)
 if not ok:
@@ -50,4 +50,8 @@ for l in lectii:
                 #   Trimiti DELETE /lectii/{id}.
                 #   Daca a mers, st.rerun() reincarca pagina si lectia dispare din
                 #   lista. Daca nu, afisezi eroarea cu st.error.
-                ...
+                ok, rez = api("DELETE", f"/lectii/{l['id']}")
+                if ok:
+                    st.rerun()
+                else:
+                    st.error(rez)

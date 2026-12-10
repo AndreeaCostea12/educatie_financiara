@@ -19,7 +19,6 @@ from datetime import date
 from sqlalchemy import create_engine, String, Text, select, URL
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
-
 # #############################################################
 # PARTEA 0 - CONEXIUNEA LA MySQL  (gata scrisa)
 # #############################################################
@@ -29,8 +28,8 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 user = os.getenv("MYSQL_USER", "root")
 password = os.getenv("MYSQL_PASSWORD", "")
-# URL.create accepta si parole cu caractere speciale (#, @, :, /),
-# care intr-un f-string ar strica adresa de conectare.
+engine = create_engine(f"mysql+pymysql://{user}:{password}@localhost:3306/curs")
+SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 engine = create_engine(URL.create(
     "mysql+pymysql",
     username=user,
@@ -66,7 +65,15 @@ class Base(DeclarativeBase):
 #   Scrie si __str__, ca print(lectie) sa afiseze:
 #     Lectie #3: Fondul de urgenta (Economii, 2210 caractere)
 class Lectie(Base):
-    ...
+    __tablename__ = "s49_lectie"
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    titlu: Mapped[str] = mapped_column(String(200), unique=True)
+    categorie: Mapped[str] = mapped_column(String(30))
+    continut: Mapped[str] = mapped_column(Text)
+    data: Mapped[date]
+
+    def __str__(self):
+        return f"Lectie #{self.id}: {self.titlu} ({self.categorie}, {len(self.continut)} caractere)"
 
 
 # #############################################################
@@ -84,14 +91,14 @@ def reset_db():
 FOLDER_LECTII = "lectii"
 
 CATEGORIE_PE_FISIER = {
-    "buget_personal.txt":   "Buget",
-    "fond_de_urgenta.txt":  "Economii",
-    "dobanda_compusa.txt":  "Economii",
-    "inflatia.txt":         "Economii",
-    "credite_dae.txt":      "Credite",
-    "card_de_credit.txt":   "Credite",
-    "investitii_etf.txt":   "Investitii",
-    "pensii_piloni.txt":    "Pensie",
+    "buget_personal.txt": "Buget",
+    "fond_de_urgenta.txt": "Economii",
+    "dobanda_compusa.txt": "Economii",
+    "inflatia.txt": "Economii",
+    "credite_dae.txt": "Credite",
+    "card_de_credit.txt": "Credite",
+    "investitii_etf.txt": "Investitii",
+    "pensii_piloni.txt": "Pensie",
 }
 
 
@@ -129,7 +136,11 @@ def init_db():
 #   o intorci. Dupa commit obiectul are si id. Iti trebuie in s49_rag.py,
 #   cand pui lectia in Chroma.
 def adauga_lectie(s, titlu, categorie, continut):
-    ...
+    lectie = Lectie(titlu=titlu, categorie=categorie,
+                    continut=continut, data=date.today())
+    s.add(lectie)
+    s.commit()
+    return lectie
 
 
 # TODO 1.4b - toate_lectiile(s, categorie=None)
@@ -139,7 +150,9 @@ def adauga_lectie(s, titlu, categorie, continut):
 #   Pont: pornesti de la select(Lectie), adaugi .where(...) doar daca ai
 #   categorie, apoi .order_by(...).
 def toate_lectiile(s, categorie=None):
-    ...
+    if categorie:
+        return s.scalars(select(Lectie).where(Lectie.categorie == categorie).order_by(Lectie.titlu)).all()
+    return s.scalars(select(Lectie).order_by(Lectie.titlu)).all()
 
 
 # TODO 1.4c - gaseste_lectie_dupa_titlu(s, titlu)
@@ -147,7 +160,7 @@ def toate_lectiile(s, categorie=None):
 #   API-ul o cheama inainte de salvare, ca sa raspunda cu un mesaj clar la un
 #   titlu duplicat, in loc sa lase MySQL sa arunce o eroare de unique.
 def gaseste_lectie_dupa_titlu(s, titlu):
-    ...
+    return s.scalar(select(Lectie).where(Lectie.titlu == titlu))
 
 
 # TODO 1.4d - sterge_lectie(s, lectie_id)
@@ -156,7 +169,12 @@ def gaseste_lectie_dupa_titlu(s, titlu):
 #
 #   Pont: s.get(Lectie, lectie_id) intoarce obiectul sau None.
 def sterge_lectie(s, lectie_id):
-    ...
+    lectie = s.get(Lectie, lectie_id)
+    if lectie is None:
+        return False
+    s.delete(lectie)
+    s.commit()
+    return True
 
 
 # #############################################################
