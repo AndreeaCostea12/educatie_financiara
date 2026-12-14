@@ -28,8 +28,6 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 user = os.getenv("MYSQL_USER", "root")
 password = os.getenv("MYSQL_PASSWORD", "")
-engine = create_engine(f"mysql+pymysql://{user}:{password}@localhost:3306/curs")
-SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 engine = create_engine(URL.create(
     "mysql+pymysql",
     username=user,

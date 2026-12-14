@@ -238,11 +238,11 @@ Câteva întrebări pe care le mai puteți încerca:
 
 ## Dacă terminați mai repede
 
-**- Scrieți 2–3 lecții noi. Idei: asigurările, cum citești fluturașul de salariu,
+- Scrieți 2–3 lecții noi. Idei: asigurările, cum citești fluturașul de salariu,
   înșelătoriile financiare frecvente.
 - Dați agentului un al doilea tool, `calculeaza_dobanda_compusa(suma, procent, ani)`,
   care face calculul în Python. Modelele de limbaj greșesc des la calcule.
-- O pagină „Calculator de buget”: utilizatorul scrie venitul net și vede împărțir**ea
+- O pagină „Calculator de buget”: utilizatorul scrie venitul net și vede împărțirea
   50/30/20. Fără AI, doar Python și Streamlit.
 - În pagina Căutare, colorați distanța: verde dacă e mică, roșu dacă e mare.
 
